@@ -6,6 +6,9 @@ const pool = require('./config/db');
 const medicosRoutes = require('./routes/medicos.routes');
 const pacientesRoutes = require ('./routes/pacientes.routes');
 const tratamientosRoutes = require ('./routes/tratamientos.routes');
+const controlRoutes = require ('./routes/control.routes');
+const deliveryRoutes = require ('./routes/delivery.routes');
+
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -37,6 +40,8 @@ app.get('/api/health', async (req, res) => {
 app.use('/api/medicos', medicosRoutes)
 app.use('/api/pacientes', pacientesRoutes);
 app.use('/api/tratamientos', tratamientosRoutes)
+app.use('/api/control', controlRoutes);
+app.use('/api/delivery', deliveryRoutes);
 
 
 app.listen(PORT, () => {
