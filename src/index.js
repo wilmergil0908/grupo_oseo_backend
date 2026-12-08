@@ -8,7 +8,7 @@ const pacientesRoutes = require ('./routes/pacientes.routes');
 const tratamientosRoutes = require ('./routes/tratamientos.routes');
 const controlRoutes = require ('./routes/control.routes');
 const deliveryRoutes = require ('./routes/delivery.routes');
-
+const botRoutes = require ('./routes/bot.routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -42,6 +42,7 @@ app.use('/api/pacientes', pacientesRoutes);
 app.use('/api/tratamientos', tratamientosRoutes)
 app.use('/api/control', controlRoutes);
 app.use('/api/delivery', deliveryRoutes);
+app.use('/api/bot/', botRoutes);
 
 
 app.listen(PORT, () => {
